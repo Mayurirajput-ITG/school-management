@@ -34,10 +34,32 @@ const Subject=require('../models/subject.js')
 const Teacher = sequelize.define('Teacher', {
     name: {
         type: DataTypes.STRING,
-        allowNull: false,
+        allowNull: true,
     },
-   
+    email:{
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
+    password:{
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
+    address:{
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
+    role: {
+        type:  DataTypes.ENUM,
+        values: ['student','teacher'],
+        defaultValue: 'teacher',
+    },
+    status: {
+        type: DataTypes.ENUM('active', 'inactive'),
+        defaultValue: 'inactive'
+    }
+
 });
+
 Teacher.belongsTo(Subject,{foreignKey:'subjectId'});
 Teacher.belongsTo(Class, { foreignKey: 'classId' });
 

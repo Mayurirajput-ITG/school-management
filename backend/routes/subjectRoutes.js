@@ -59,4 +59,16 @@ router.delete('/subjects/:id',async(req,res)=>{
         res.status(400).json({error:"failed to delete subject" });
     }
 })
+router.get("/tax-data", async (req, res) => {
+    try {
+      const response = await fetch("http://dev.shopifyexperthelp.com/Johnstons/country-tax-data.json");
+      if (!response.ok) {
+        throw new Error("Failed to fetch data from external source.");
+      }
+      const data = await response.json();
+      res.json(data); 
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  });
 module.exports=router;

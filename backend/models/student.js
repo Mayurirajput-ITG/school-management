@@ -8,11 +8,25 @@ const Student=sequelize.define('student',{
     },
     address:{
         type: DataTypes.STRING,
-        allowNull: false,
+        allowNull: true,
+    },
+    role: {
+           type:  DataTypes.ENUM('student','teacher'),
+           defaultValue: 'student',
+    },
+    email:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    password:{
+        type:DataTypes.STRING,
+        allowNull:true,
+    },
+    status: {
+        type: DataTypes.ENUM('active', 'inactive'),
+        defaultValue: 'inactive'
     }
     
-    
-
 })
  Student.belongsTo(Class, { foreignKey: 'classId' });
 
